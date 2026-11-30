@@ -9,7 +9,7 @@ HOSTNAME = "WIN-CLIENT-01"
 TARGET_USER = "j.smith"
 ATTACKER_IP = "10.10.10.150"
 
-OUTPUT_DIR = Path(__file__).resolve().parent.parent / "data" / "windows"
+OUTPUT_DIR = Path(__file__).resolve().parent / "data" / "windows"
 OUTPUT_FILE = OUTPUT_DIR / "windows_auth_events.jsonl"
 
 
