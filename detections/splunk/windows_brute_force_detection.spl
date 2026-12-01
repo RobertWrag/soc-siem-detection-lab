@@ -1,0 +1,8 @@
+index=windows_auth event_id=4625
+| stats count AS failed_attempts
+        dc(username) AS unique_accounts
+        values(username) AS targeted_accounts
+        values(computer_name) AS target_hosts
+        by source_ip
+| where failed_attempts >= 10
+| sort - failed_attempts
