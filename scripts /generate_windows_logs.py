@@ -1,4 +1,3 @@
-
 import json
 import random
 from datetime import datetime, timedelta, timezone
@@ -33,14 +32,17 @@ def generate_event(timestamp, event_id, username, source_ip, status, description
 
 def generate_events():
     events = []
-    start_time = datetime.now(timezone.utc) - timedelta(minutes=10)
+    start_time = (
+        datetime.now(timezone.utc) - timedelta(minutes=10)
+    ).replace(microsecond=0)
 
     # Simulated brute-force activity: 20 failed logons
+    elapsed_seconds = 0
+
     for attempt in range(20):
-        timestamp = generate_timestamp(
-            start_time,
-            attempt * random.randint(5, 12)
-        )
+        elapsed_seconds += random.randint(5, 12)
+
+        timestamp = generate_timestamp(start_time, elapsed_seconds)
 
         events.append(
             generate_event(
